@@ -1,0 +1,15 @@
+function checkLength(str, maxLength) {
+  return str.length <= maxLength;
+}
+
+function isPalindrome(str) {
+  const normalized = str.replaceAll(' ', '').toLowerCase();
+  let reversed = '';
+
+  for (let i = normalized.length - 1; i >= 0; i--) {
+    reversed += normalized[i];
+  }
+
+  return reversed === normalized;
+}
+
