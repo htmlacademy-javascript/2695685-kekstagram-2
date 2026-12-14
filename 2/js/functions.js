@@ -2,6 +2,10 @@ function checkLength(str, maxLength) {
   return str.length <= maxLength;
 }
 
+checkLength('hello world!', 20);
+checkLength('hello world!', 18);
+checkLength('hello world!', 10);
+
 function isPalindrome(str) {
   const normalized = str.replaceAll(' ', '').toLowerCase();
   let reversed = '';
@@ -13,3 +17,6 @@ function isPalindrome(str) {
   return reversed === normalized;
 }
 
+isPalindrome('топот');
+isPalindrome('ДовОд');
+isPalindrome('Кекс');
