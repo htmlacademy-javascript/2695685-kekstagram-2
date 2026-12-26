@@ -1,5 +1,11 @@
-const getRandomInt = (min, max)=> Math.floor(Math.random() * (max - min + 1)) + min;
+export const isEscapeKey = (evt) => evt.key === 'Escape';
 
-const getRandomArrayName = (array) => array[getRandomInt(0, array.length - 1)];
+const debounce = (callback, delay) => {
+  let timeoutId;
+  return (...args) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => callback.apply(null, args), delay);
+  };
+};
 
-export {getRandomInt,getRandomArrayName};
+export {debounce};
