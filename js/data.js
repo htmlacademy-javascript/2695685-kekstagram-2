@@ -1,23 +1,55 @@
-const NAMES = [
-  'Артём',
-  'София',
-  'Максим',
-  'Анна',
-  'Илья',
-  'Дарья',
-  'Роман',
-  'Полина',
-  'Денис',
-  'Валерия'
-];
+const SCALE = {
+  STEP: 25,
+  MIN_VALUE: 25,
+  MAX_VALUE: 100,
+  DEFAULT_VALUE: 100
+};
 
-const MESSAGES = [
-  'Всё отлично!',
-  'В целом всё неплохо. Но не всё.',
-  'Когда вы делаете фотографию, хорошо бы убирать палец из кадра. В конце концов это просто непрофессионально.',
-  'Моя бабушка случайно чихнула с фотоаппаратом в руках и у неё получилась фотография лучше.',
-  'Я поскользнулся на банановой кожуре и уронил фотоаппарат на кота и у меня получилась фотография лучше.',
-  'Лица у людей на фотке перекошены, как будто их избивают. Как можно было поймать такой неудачный момент?!'
-];
+const EFFECTS = {
+  'none': {
+    filter: null,
+    min: 0,
+    max: 100,
+    step: 1,
+    unit: ''
+  },
+  'chrome': {
+    filter: 'grayscale',
+    min: 0,
+    max: 1,
+    step: 0.1,
+    unit: ''
+  },
+  'sepia': {
+    filter: 'sepia',
+    min: 0,
+    max: 1,
+    step: 0.1,
+    unit: ''
+  },
+  'marvin': {
+    filter: 'invert',
+    min: 0,
+    max: 100,
+    step: 1,
+    unit: '%'
+  },
+  'phobos': {
+    filter: 'blur',
+    min: 0,
+    max: 3,
+    step: 0.1,
+    unit: 'px'
+  },
+  'heat': {
+    filter: 'brightness',
+    min: 1,
+    max: 3,
+    step: 0.1,
+    unit: ''
+  }
+};
 
-export {NAMES, MESSAGES};
+const DEFAULT_EFFECT = 'none';
+
+export {SCALE, EFFECTS, DEFAULT_EFFECT};
